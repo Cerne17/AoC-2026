@@ -65,14 +65,16 @@ namespace aoc
 
     std::string Input::raw() const
     {
+        bool first_line = true;
         std::string raw_input;
         for (const auto &line : _lines)
         {
-            if (!raw_input.empty())
+            if (!first_line)
             {
                 raw_input += '\n';
             }
             raw_input += line;
+            first_line = false;
         }
         return raw_input;
     }
