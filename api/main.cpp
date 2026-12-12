@@ -1,24 +1,29 @@
-#include "aoc_io.hpp"
-#include "challenge.hpp"
+#include "solution.hpp"
+#include "input.hpp"
+#include <iostream>
 
 int main(int argc, char *argv[])
 {
-    // Use command-line args if provided, otherwise use defaults
-    std::string input_path = (argc > 1) ? argv[1] : "./io/input.txt";
-    std::string output_path = (argc > 2) ? argv[2] : "./io/output.txt";
+    if (argc < 2)
+    {
+        std::cerr << "Usage: " << argv[0] << " <input_file> [expected output]\n";
+        return 1;
+    }
 
-    std::vector<std::string> input;
-    int reading_result = read_input(input_path, input);
+    auto input = aoc::Input::from_file(argv[1]);
 
-    if (reading_result != 0)
-        return static_cast<int>(reading_result);
+    if (!input)
+    {
+        return 1;
+    }
 
-    Solution solution(input);
-    std::vector<std::string> output = solution.solve();
-    int dumping_result = dump_output(output_path, output);
+    auto sol = aoc::make_solution();
 
-    if (dumping_result != 0)
-        return static_cast<int>(dumping_result);
+    sol->parse(*input);
+
+    std::cout << "Part 1: " << sol->part1().get_answer() << "\n";
+
+    std::cout << "Part 2: " << sol->part2().get_answer() << "\n";
 
     return 0;
 }
