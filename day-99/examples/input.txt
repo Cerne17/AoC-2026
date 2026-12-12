@@ -1,0 +1,13 @@
+Ann
+apple 3 2
+bread 1 5
+cheese 2 7
+
+Ben
+bread 4 4
+milk 2 3
+
+Cora
+apple 10 1
+cheese 1 9
+honey 1 12
